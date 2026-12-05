@@ -16,7 +16,7 @@ const logs = data.map(d => Math.log(d.gdp));
 const mathFit = regression(logs, data.map(d => d.math));
 const screenFit = regression(logs, data.map(d => d.screen));
 export const systems = data.map(d => ({
-  ...d, spending: d.gdp * d.share / 100,
+  ...d, logGDP: Math.log(d.gdp), spending: d.gdp * d.share / 100,
   dx: d.screen - screenFit.predict(Math.log(d.gdp)),
   dy: d.math - mathFit.predict(Math.log(d.gdp))
 }));
@@ -40,7 +40,6 @@ export const observed = [[0,0],[0,0]];
 systems.forEach(d=>observed[d.spending > spendMedian ? 0 : 1][d.math > average ? 0 : 1]++);
 export const expected = observed.map(row=>row.map((_, j)=>(row[0]+row[1])*(observed[0][j]+observed[1][j])/systems.length));
 export const chi = observed.flatMap((row,i)=>row.map((v,j)=>(v-expected[i][j])**2/expected[i][j])).reduce((a,b)=>a+b,0);
-export const japan = systems.find(d => d.code === 'JPN');
 export const measures = [
   {key:'gdp', label:'GDP per person'}, {key:'spending', label:'Education spending'}, {key:'screen', label:'Screen time'}
 ].map(m=>({...m, r:regression(systems.map(d=>d[m.key]), scores).r}));

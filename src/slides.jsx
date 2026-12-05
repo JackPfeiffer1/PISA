@@ -1,6 +1,6 @@
 import React from 'react';
 import {Scatter,Distribution,BoxPlot} from './charts';
-import {systems, core, average, median, sd, thresholds, measures, adjustedR, regression, observed, expected, chi} from './stats';
+import {systems, core, average, median, sd, thresholds, measures, adjustedR, regression, medGDP, observed, expected, chi} from './stats';
 
 import {ScreenReturn} from './screenReturn';
 
@@ -69,10 +69,10 @@ function ChiSquare({s}) {
     <p className="odds-intro">One chance in over</p>
     <div className="odds-slot">{s===5&&<h2 className="billion"><span>3</span> <em>billion</em></h2>}</div>
   </div></div>;
-  return <div className="page contingency"><div className="cont-title" key={s}><Ear>Education spending and math scores</Ear><h2>{['Two dividing lines','Under independence','The actual counts','An unlikely split'][s]}</h2></div>
-    <div className="cont-body"><div className="cont-note" key={s}>{s===0?<><h3>Int$ 1,724</h3><p>Median spending per person</p><h3>439.3</h3><p>Mean score</p></>:s===3?<><h3>χ² = {chi.toFixed(2)}</h3><p>1 degree of freedom</p><p>Reject independence at α = 0.01</p></>:<><h3>{s===1?'Expected':'Observed'}</h3><p>{s===1?'Counts if the two groupings were independent.':'Each education system counts once.'}</p></>}</div>
-    <table className="matrix"><caption>Math score</caption><thead><tr><th>Spending</th><th>Above mean</th><th>At or below</th></tr></thead><tbody>{observed.map((row,i)=><tr key={i}><th>{i===0?'Higher':'Lower¹'}</th>{row.map((v,j)=><td key={j} className={s>=2&&i===j?'diag':''}><span key={s===0?'blank':s===1?'exp':'obs'}>{s===0?'—':s===1?expected[i][j].toFixed(2):v}</span>{s>=2&&<small>expected {expected[i][j].toFixed(2)}</small>}</td>)}</tr>)}</tbody></table></div>
-    <p className="matrix-foot">¹ Includes spending equal to the median.</p></div>;
+  return <div className="page contingency"><div className="cont-title" key={s}><Ear>GDP per capita and math scores</Ear><h2>{['Two dividing lines','Under independence','The actual counts','An unlikely split'][s]}</h2></div>
+    <div className="cont-body"><div className="cont-note" key={s}>{s===0?<><h3>Int$ {Math.round(medGDP).toLocaleString('en-US')}</h3><p>Median GDP per capita</p><h3>{average.toFixed(1)}</h3><p>Mean score</p></>:s===3?<><h3>χ² = {chi.toFixed(2)}</h3><p>1 degree of freedom</p><p>Reject independence at α = 0.01</p></>:<><h3>{s===1?'Expected':'Observed'}</h3><p>{s===1?'Counts if the two groupings were independent.':'Each education system counts once.'}</p></>}</div>
+    <table className="matrix"><caption>Math score</caption><thead><tr><th>GDP per capita</th><th>Above mean</th><th>At or below</th></tr></thead><tbody>{observed.map((row,i)=><tr key={i}><th>{i===0?'Higher':'Lower¹'}</th>{row.map((v,j)=><td key={j} className={s>=2&&i===j?'diag':''}><span key={s===0?'blank':s===1?'exp':'obs'}>{s===0?'—':s===1?expected[i][j].toFixed(2):v}</span>{s>=2&&<small>expected {expected[i][j].toFixed(2)}</small>}</td>)}</tr>)}</tbody></table></div>
+    <p className="matrix-foot">¹ Includes GDP per capita equal to the median.</p></div>;
 }
 function Causation({s}) {
   if(s)return <div className="page study individual"><Photo name="student" alt="A student working through math problems in a notebook" position="57% 50%"/><div className="study-copy"><Ear>Unit of analysis</Ear><h2>One system.<br/><em>One student?</em></h2><p className="detail">The data describe system averages.</p></div></div>;

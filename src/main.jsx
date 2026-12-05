@@ -1,7 +1,7 @@
 import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {sections} from './slides';
-import pageTurnUrl from './page-turn.wav';
+import {cues, createCuePlayer} from './cues';
 import './style.css';
 
 const bound=(n,low,high)=>Math.min(high,Math.max(low,n));
@@ -26,20 +26,12 @@ function App(){
   const stage=useRef(null), options=useRef([]), timer=useRef(null);
   const [name,count,Slide]=sections[slide];
   const notice=message=>{clearTimeout(timer.current);setStatus(message);timer.current=setTimeout(()=>setStatus(''),1100)};
-  const pageTurn=useRef(null);
-  function stopPageTurn(){
-    const recording=pageTurn.current;
-    if(recording && !recording.paused)recording.pause();
-  }
+  const [audio]=useState(createCuePlayer);
   function move(i,j,forward=false){
-    stopPageTurn();
-    if(i===slide && j===beat)return;
-    // The newspaper photograph enters on the opening beat of the headline section.
-    if(forward && sound && i===14 && j===0){
-      const recording=pageTurn.current;
-      recording.currentTime=0;
-      void recording.play().catch(()=>{});
-    }
+    if(i===slide && j===beat){audio.stop();return}
+    const url=forward && sound && cues.get((i+1)+'/'+(j+1));
+    if(url)void audio.play(url);
+    else audio.stop();
     history.replaceState(null,'','#/'+(i+1)+'/'+(j+1));
     setPosition([i,j]);
   }
@@ -48,10 +40,10 @@ function App(){
   function closeMenu(){setMenu(false);stage.current?.focus({preventScroll:true})}
   function jump(i){move(i,0);closeMenu()}
   useEffect(()=>{
-    const resize=()=>setLayout(measureStage()), route=()=>{stopPageTurn();setPosition(locationState())};
+    const resize=()=>setLayout(measureStage()), route=()=>{audio.stop();setPosition(locationState())};
     window.addEventListener('resize',resize);window.addEventListener('hashchange',route);
-    return ()=>{window.removeEventListener('resize',resize);window.removeEventListener('hashchange',route);clearTimeout(timer.current)};
-  },[]);
+    return ()=>{window.removeEventListener('resize',resize);window.removeEventListener('hashchange',route);clearTimeout(timer.current);audio.dispose()};
+  },[audio]);
   useLayoutEffect(()=>{if(menu)options.current[choice]?.focus()},[menu,choice]);
   useEffect(()=>{
     const press=e=>{
@@ -72,16 +64,16 @@ function App(){
       if(['arrowright','arrowdown','pagedown','enter',' '].includes(key))next();
       else if(['arrowleft','arrowup','pageup','backspace'].includes(key))back();
       else if(key==='r')move(slide,0);
-      else if(key==='g'){stopPageTurn();setChoice(slide);setMenu(true)}
+      else if(key==='g'){audio.stop();setChoice(slide);setMenu(true)}
       else if(key==='home')move(0,0);
       else if(key==='end')move(sections.length-1,0);
-      else if(key==='m'){stopPageTurn();setSound(!sound);try{localStorage.setItem('pisa-sound',sound?'off':'on')}catch{}notice(sound?'Sound off':'Sound on')}
+      else if(key==='m'){audio.stop();setSound(!sound);try{localStorage.setItem('pisa-sound',sound?'off':'on')}catch{}notice(sound?'Sound off':'Sound on')}
       else if(key==='f'){const action=document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();action?.catch(()=>notice('Use the browser’s fullscreen control'))}
     };
     window.addEventListener('keydown',press);
     return ()=>window.removeEventListener('keydown',press);
   });
-  return <div id="shell"><audio ref={pageTurn} src={pageTurnUrl} muted={!sound} preload="auto"/><div ref={stage} className="stage" style={layout} tabIndex="-1" aria-label="PISA research presentation">
+  return <div id="shell"><div ref={stage} className="stage" style={layout} tabIndex="-1" aria-label="PISA research presentation">
     <section key={slide} className="scene" aria-label={name} aria-hidden={menu} inert={menu||undefined} onClick={e=>{if(!e.target.closest('a,button'))next()}}><Slide s={beat}/></section>
     {menu&&<div className="menu" role="dialog" aria-modal="true" aria-labelledby="contents"><div className="menu-header"><h2 id="contents">Contents</h2><button className="close-menu" onClick={()=>closeMenu()}>Close (Esc)</button></div><div className="menu-list">{sections.map(([title],i)=><button key={title} ref={el=>{options.current[i]=el}} onClick={()=>jump(i)} onFocus={()=>setChoice(i)}>{title}</button>)}</div><p className="menu-note">Arrow keys to choose. Enter to jump. R restarts a section. F for fullscreen. M for sound.</p></div>}
     {status&&<div role="status" className="status">{status}</div>}<span aria-live="polite" className="sr">{name}, step {beat+1} of {count}</span>

@@ -30,7 +30,7 @@ Draw the graphics from the 71-system analysis table. Use direct labels, data uni
 | GDP | Draw the linear fit; trace Japan and Qatar's distances, pick out Singapore, then bend the fit into a log curve. |
 | Outliers | Start with a minimum-to-maximum whisker. On cue, retract it to the highest observation inside the upper fence and uncover the four excluded marks in descending GDP order. |
 | Sensitivity | Keep the same axes as the four points drop out, refit the line, then restore the full sample. |
-| Independence | Build the two spending groups and score thresholds; compare expected and observed counts, then hold on the odds setup until the speaker reveals the denominator. |
+| Independence | Split systems by median GDP per capita and mean math score; compare expected and observed counts, then hold on the odds setup until the speaker reveals the denominator. |
 | Back to screen time | Four beats cover the raw correlation, GDP and hours, both predictions with residual distances, and the adjusted correlation. A log-scaled GDP axis makes the two fitted models straight. The final graphic progressively subtracts the fitted component from each observation and standardizes both variables. Its line and coefficient come from the same intermediate data. |
 | Causation | Reveal the shared wealth relationship; change scale from an education system to an individual student. |
 | Recap | Reassemble the three findings in rank order and distinguish the GDP-adjusted screen-time result. |
@@ -41,4 +41,4 @@ Draw the graphics from the 71-system analysis table. Use direct labels, data uni
 
 Each arrow or spacebar press advances one visual beat, even during animation. Left and up reverse. R restores the current section's opening composition. G opens a keyboard-operable contents menu. Escape dismisses the menu, F toggles fullscreen and M toggles sound. Deep links preserve the current section and beat on reload.
 
-Play a single recorded paper rustle as the newspaper photograph appears in the closing headline sequence. Keep the rest of the delivery silent so the speaker controls the emphasis. The public-domain field recording has a 160 ms fade-in, a 230 ms fade-out, softened high frequencies and a peak level of −31 dBFS. Bundle it with the deck for reliable playback.
+Place eleven recorded accents across the 51 states. Paper and pencil accompany the classroom, the completed dataset and the reference curve. Brief acoustic notes follow the distribution, GDP lead, changing fit, retracting whisker, odds reveal, correlation adjustment and final sources. Keep the original page turn for the newspaper. Use the natural tails of the recordings, gradual fades and softened upper frequencies. The ten new cues peak at or below −32 dBFS. Playback follows forward reveals. Menus, reverse, reset and jumps are silent, and M mutes every cue.

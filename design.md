@@ -25,7 +25,7 @@ Draw the graphics from the 71-system analysis table. Use direct labels, data uni
 | Sources | OECD supplies scores and hours; World Bank and UNESCO supply economic measures; both sources resolve into 71 complete observations. |
 | Methods | Python and Matplotlib as the original analysis tools; purchasing power as the common monetary unit. |
 | Descriptives | Stack one mark per system into a score distribution; locate mean, median and the standard-deviation span. |
-| Shape | Keep the distribution; align it with a normal reference and compare the one- and two-deviation coverage. |
+| Shape | Keep the distribution and compare the share within one standard deviation with the normal reference. |
 | Results | Rank the three correlations; switch the measure to explained variation; focus on GDP. |
 | GDP | Draw the linear fit; trace Japan and Qatar's distances, pick out Singapore, then bend the fit into a log curve. |
 | Outliers | Start with a minimum-to-maximum whisker. On cue, retract it to the highest observation inside the upper fence and uncover the four excluded marks in descending GDP order. |
@@ -41,4 +41,4 @@ Draw the graphics from the 71-system analysis table. Use direct labels, data uni
 
 Each arrow or spacebar press advances one visual beat, even during animation. Left and up reverse. R restores the current section's opening composition. G opens a keyboard-operable contents menu. Escape dismisses the menu, F toggles fullscreen and M toggles sound. Deep links preserve the current section and beat on reload.
 
-Place eleven recorded accents across the 51 states. Paper and pencil accompany the classroom, the completed dataset and the reference curve. Brief acoustic notes follow the distribution, GDP lead, changing fit, retracting whisker, odds reveal, correlation adjustment and final sources. Keep the original page turn for the newspaper. Use the natural tails of the recordings, gradual fades and softened upper frequencies. The ten new cues peak at or below −32 dBFS. Playback follows forward reveals. Menus, reverse, reset and jumps are silent, and M mutes every cue.
+Place eleven recorded accents across the 50 states. Paper and pencil accompany the classroom, the completed dataset and the reference curve. Brief acoustic notes follow the distribution, GDP lead, changing fit, retracting whisker, odds reveal, correlation adjustment and final sources. Keep the original page turn for the newspaper. Use the natural tails of the recordings, gradual fades and softened upper frequencies. The ten new cues peak at or below −32 dBFS. Playback follows forward reveals. Menus, reverse, reset and jumps are silent, and M mutes every cue.

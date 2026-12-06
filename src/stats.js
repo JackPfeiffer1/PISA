@@ -34,7 +34,7 @@ export const core = systems.filter(d => d.gdp <= fence);
 const scores = systems.map(d => d.math);
 export const average = mean(scores), median = quartile(scores, .5);
 export const sd = Math.sqrt(scores.reduce((sum, y) => sum + (y-average)**2, 0)/(scores.length-1));
-export const thresholds = [1,2].map(k => scores.filter(y => Math.abs(y-average) <= k*sd).length);
+export const withinOneSD = scores.filter(score => Math.abs(score - average) <= sd).length;
 export const observed = [[0,0],[0,0]];
 systems.forEach(d=>observed[d.gdp > medGDP ? 0 : 1][d.math > average ? 0 : 1]++);
 export const expected = observed.map(row=>row.map((_, j)=>(row[0]+row[1])*(observed[0][j]+observed[1][j])/systems.length));

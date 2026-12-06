@@ -1,6 +1,6 @@
 import React from 'react';
 import {Scatter,Distribution,BoxPlot} from './charts';
-import {systems, core, average, median, sd, thresholds, measures, adjustedR, regression, medGDP, observed, expected, chi} from './stats';
+import {systems, core, average, median, sd, withinOneSD, measures, adjustedR, regression, medGDP, observed, expected, chi} from './stats';
 
 import {ScreenReturn} from './screenReturn';
 
@@ -40,7 +40,11 @@ function Descriptives({s}) {
     <Metric over={['Mean math score','Median math score','Standard deviation'][s]} value={v} detail={['PISA points','The middle system','Points on either side of the mean'][s]}/></PlotSpread>;
 }
 function Shape({s}) {
-  return <PlotSpread figure={<Distribution normal band={s}/>}>{s===0?<div className="reveal"><Ear>Distribution of scores</Ear><h2>A dip in<br/>the <em>middle</em></h2><p className="detail">Dashed curve shows a normal reference</p></div>:<Metric over={s===1?'Within one standard deviation':'Within two standard deviations'} value={(100*thresholds[s-1]/71).toFixed(1)} unit="%" detail={thresholds[s-1]+' of 71 systems. A normal curve gives about '+(s===1?'68%.':'95%.')}/>}</PlotSpread>;
+  return <PlotSpread figure={<Distribution normal band={s}/>}>
+    {s===0
+      ? <div className="reveal"><Ear>Distribution of scores</Ear><h2>A dip in<br/>the <em>middle</em></h2><p className="detail">Dashed curve shows a normal reference</p></div>
+      : <Metric over="Within one standard deviation" value={(100*withinOneSD/systems.length).toFixed(1)} unit="%" detail={withinOneSD+' of '+systems.length+' systems. A normal curve gives about 68%.'}/>}
+  </PlotSpread>;
 }
 function Ranking({s, recap=false}) {
   const percent=!recap&&s===1;
@@ -90,7 +94,7 @@ const sources=[
 function Sources(){return <div className="page sources"><div><h2>Sources</h2><div className="bibliography">{sources.map(([name,title,url])=><a key={name} href={url} target="_blank" rel="noreferrer"><strong>{name}</strong><span>{title}</span></a>)}</div></div><Photo name="library" alt="Books and greenery in a reading room" position="center"/></div>}
 export const sections = [
   ['The scrolling advantage?',3,Hook],['The study',2,Study],['The dataset',3,DataSources],['Methods',2,Methods],
-  ['Descriptive statistics',3,Descriptives],['Distribution',3,Shape],['Three predictors',3,Ranking],['GDP and math',5,GDP],
+  ['Descriptive statistics',3,Descriptives],['Distribution',2,Shape],['Three predictors',3,Ranking],['GDP and math',5,GDP],
   ['The GDP outliers',3,Outliers],['Testing their influence',3,Sensitivity],['Testing independence',6,ChiSquare],['Back to screen time',4,ScreenReturn],
   ['Correlation and causation',2,Causation],['The findings',3,props=><Ranking {...props} recap/>],['The headline',5,Close],['Sources',1,Sources]
 ];

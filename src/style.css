@@ -209,6 +209,8 @@ em{font-family:'DM Serif',Georgia,serif;font-weight:400;letter-spacing:-.03em;co
 .fit-key span::before{content:'';width:32px;border-top:2px dashed var(--muted)}
 .fit-key span:last-child::before{border-top:4px solid var(--accent)}
 
-.sd-formula{margin-top:34px;color:var(--olive);width:fit-content}
-.sd-formula math{font-size:36px}
-.sd-formula span{display:block;margin-top:14px;font-size:21px;color:var(--muted)}
+.stat-formula{margin-top:34px;color:var(--olive);width:fit-content}
+.stat-formula math{font-size:36px}
+.stat-formula span{display:block;margin-top:14px;font-size:21px;color:var(--muted)}
+
+.cont-note .stat-formula{margin:16px 0 22px}

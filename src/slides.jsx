@@ -38,7 +38,7 @@ function Descriptives({s}) {
   const v=[Math.round(average),Math.round(median),Math.round(sd)][s];
   return <PlotSpread figure={<Distribution marker={['Mean','Median',null][s]} band={s===2?1:0}/>}>
     <Metric over={['Mean math score','Median math score','Standard deviation'][s]} value={v} detail={['PISA points','The middle system','Points on either side of the mean'][s]}/>
-    {s===2 && <div className="sd-formula">
+    {s===2 && <div className="stat-formula">
       <math display="block" aria-label="Sample standard deviation equals the square root of the sum of squared deviations from the sample mean, divided by n minus one">
         <mi>s</mi><mo>=</mo><msqrt><mfrac>
           <mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover>
@@ -85,7 +85,14 @@ function ChiSquare({s}) {
     <div className="odds-slot">{s===5&&<h2 className="billion"><span>3</span> <em>billion</em></h2>}</div>
   </div></div>;
   return <div className="page contingency"><div className="cont-title" key={s}><Ear>GDP per capita and math scores</Ear><h2>{['Two dividing lines','Under independence','The actual counts','An unlikely split'][s]}</h2></div>
-    <div className="cont-body"><div className="cont-note" key={s}>{s===0?<><h3>Int$ {Math.round(medGDP).toLocaleString('en-US')}</h3><p>Median GDP per capita</p><h3>{average.toFixed(1)}</h3><p>Mean score</p></>:s===3?<><h3>χ² = {chi.toFixed(2)}</h3><p>1 degree of freedom</p><p>Reject independence at α = 0.01</p></>:<><h3>{s===1?'Expected':'Observed'}</h3><p>{s===1?'Counts if the two groupings were independent.':'Each education system counts once.'}</p></>}</div>
+    <div className="cont-body"><div className="cont-note" key={s}>{s===0?<><h3>Int$ {Math.round(medGDP).toLocaleString('en-US')}</h3><p>Median GDP per capita</p><h3>{average.toFixed(1)}</h3><p>Mean score</p></>:s===3?<><h3>χ² = {chi.toFixed(2)}</h3>
+      <div className="stat-formula">
+        <math display="block" aria-label="Chi-squared equals the sum over all cells of the squared difference between observed and expected counts divided by the expected count">
+          <msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><munder><mo>∑</mo><mtext>cells</mtext></munder>
+          <mfrac><msup><mrow><mo>(</mo><mi>O</mi><mo>−</mo><mi>E</mi><mo>)</mo></mrow><mn>2</mn></msup><mi>E</mi></mfrac>
+        </math>
+      </div>
+      <p>1 degree of freedom</p><p>Reject independence at α = 0.01</p></>:<><h3>{s===1?'Expected':'Observed'}</h3><p>{s===1?'Counts if the two groupings were independent.':'Each education system counts once.'}</p></>}</div>
     <table className="matrix"><caption>Math score</caption><thead><tr><th>GDP per capita</th><th>Above mean</th><th>At or below</th></tr></thead><tbody>{observed.map((row,i)=><tr key={i}><th>{i===0?'Higher':'Lower¹'}</th>{row.map((v,j)=><td key={j} className={s>=2&&i===j?'diag':''}><span key={s===0?'blank':s===1?'exp':'obs'}>{s===0?'—':s===1?expected[i][j].toFixed(2):v}</span>{s>=2&&<small>expected {expected[i][j].toFixed(2)}</small>}</td>)}</tr>)}</tbody></table></div>
     <p className="matrix-foot">¹ Includes GDP per capita equal to the median.</p></div>;
 }

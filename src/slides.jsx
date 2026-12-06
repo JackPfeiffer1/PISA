@@ -37,7 +37,18 @@ function Methods({s}) {
 function Descriptives({s}) {
   const v=[Math.round(average),Math.round(median),Math.round(sd)][s];
   return <PlotSpread figure={<Distribution marker={['Mean','Median',null][s]} band={s===2?1:0}/>}>
-    <Metric over={['Mean math score','Median math score','Standard deviation'][s]} value={v} detail={['PISA points','The middle system','Points on either side of the mean'][s]}/></PlotSpread>;
+    <Metric over={['Mean math score','Median math score','Standard deviation'][s]} value={v} detail={['PISA points','The middle system','Points on either side of the mean'][s]}/>
+    {s===2 && <div className="sd-formula">
+      <math display="block" aria-label="Sample standard deviation equals the square root of the sum of squared deviations from the sample mean, divided by n minus one">
+        <mi>s</mi><mo>=</mo><msqrt><mfrac>
+          <mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover>
+            <msup><mrow><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>¯</mo></mover><mo>)</mo></mrow><mn>2</mn></msup></mrow>
+          <mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow>
+        </mfrac></msqrt>
+      </math>
+      <span>n = {systems.length} education systems</span>
+    </div>}
+  </PlotSpread>;
 }
 function Shape({s}) {
   return <PlotSpread figure={<Distribution normal band={s}/>}>

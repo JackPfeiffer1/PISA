@@ -21,8 +21,8 @@ export const cues = new Map([
   ['9/2', pluck],          // Release the whisker.
   ['11/6', fifth],         // The speaker reveals the denominator.
   ['12/4', settling],      // The correlation settles at its adjusted value.
-  ['15/1', newspaper],     // Bring in the photographed newspaper.
-  ['16/1', piano]          // Close on the sources.
+  ['14/1', newspaper],     // Bring in the photographed newspaper.
+  ['15/1', piano]          // Close on the sources.
 ]);
 
 // Only recorded WAV files are played. A short release prevents abrupt cuts

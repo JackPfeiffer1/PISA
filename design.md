@@ -16,7 +16,7 @@ Warm paper #F4EFE4, sand #E3D6BD, olive #46543D, clay #98492F and charcoal #2628
 
 Draw the graphics from the 71-system analysis table. Use direct labels, data units and consistent scales across comparisons. Show money per person in international dollars. Compute the spending measure from the share of GDP; compute adjusted screen time and math score using separate fits to log GDP. Use exact inputs internally and the speaker's rounding on screen. One dot represents one system. Keep marks in place when only a label changes; move the same marks between related coordinate systems. Use perceptually distinct changes in position, opacity, line shape or emphasis on each click. Fit lines stop at the observed range. Expose the counts behind the chi-square result. When stating its probability, show the upper-tail event under the null and the intuitive one-in-billions scale.
 
-## Sixteen sections
+## Fifteen sections
 
 | Section | Audience view and manual progression |
 | --- | --- |
@@ -32,8 +32,7 @@ Draw the graphics from the 71-system analysis table. Use direct labels, data uni
 | Sensitivity | Keep the same axes as the four points drop out, refit the line, then restore the full sample. |
 | Independence | Split systems by median GDP per capita and mean math score; compare expected and observed counts, then hold on the odds setup until the speaker reveals the denominator. |
 | Back to screen time | Four beats cover the raw correlation, GDP and hours, both predictions with residual distances, and the adjusted correlation. A log-scaled GDP axis makes the two fitted models straight. The final graphic progressively subtracts the fitted component from each observation and standardizes both variables. Its line and coefficient come from the same intermediate data. |
-| Causation | Reveal the shared wealth relationship; change scale from an education system to an individual student. |
-| Recap | Reassemble the three findings in rank order and distinguish the GDP-adjusted screen-time result. |
+| Causation | Reveal the shared wealth relationship, then advance to the newspaper headline. |
 | Closing | Revisit the first result as a selective headline, reveal the missing context, then deliver the deliberately invented statistic as a separate comic beat. |
 | Sources | A quiet source index with specific data references. |
 
@@ -41,4 +40,4 @@ Draw the graphics from the 71-system analysis table. Use direct labels, data uni
 
 Each arrow or spacebar press advances one visual beat, even during animation. Left and up reverse. R restores the current section's opening composition. G opens a keyboard-operable contents menu. Escape dismisses the menu, F toggles fullscreen and M toggles sound. Deep links preserve the current section and beat on reload.
 
-Place eleven recorded accents across the 50 states. Paper and pencil accompany the classroom, the completed dataset and the reference curve. Brief acoustic notes follow the distribution, GDP lead, changing fit, retracting whisker, odds reveal, correlation adjustment and final sources. Keep the original page turn for the newspaper. Use the natural tails of the recordings, gradual fades and softened upper frequencies. The ten new cues peak at or below −32 dBFS. Playback follows forward reveals. Menus, reverse, reset and jumps are silent, and M mutes every cue.
+Place eleven recorded accents across the 46 states. Paper and pencil accompany the classroom, the completed dataset and the reference curve. Brief acoustic notes follow the distribution, GDP lead, changing fit, retracting whisker, odds reveal, correlation adjustment and final sources. Keep the original page turn for the newspaper. Use the natural tails of the recordings, gradual fades and softened upper frequencies. The ten new cues peak at or below −32 dBFS. Playback follows forward reveals. Menus, reverse, reset and jumps are silent, and M mutes every cue.

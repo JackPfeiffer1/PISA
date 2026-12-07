@@ -1,6 +1,6 @@
 import React from 'react';
 import {Scatter,Distribution,BoxPlot} from './charts';
-import {systems, core, average, median, sd, withinOneSD, measures, adjustedR, regression, medGDP, observed, expected, chi} from './stats';
+import {systems, core, average, median, sd, withinOneSD, measures, regression, medGDP, observed, expected, chi} from './stats';
 
 import {ScreenReturn} from './screenReturn';
 
@@ -57,11 +57,11 @@ function Shape({s}) {
       : <Metric over="Within one standard deviation" value={(100*withinOneSD/systems.length).toFixed(1)} unit="%" detail={withinOneSD+' of '+systems.length+' systems. A normal curve gives about 68%.'}/>}
   </PlotSpread>;
 }
-function Ranking({s, recap=false}) {
-  const percent=!recap&&s===1;
-  return <div className={'page ranks '+(recap?'olive-bg':'')}><div className="rank-heading" key={s}><Ear>{recap?'What predicts math scores?':'Three single-predictor models'}</Ear><h2>{recap?'The findings':percent?'Explained variation':s===2?'A narrow lead':'The correlations'}</h2></div><div className="rank-rows">{measures.map((m,i)=>{
-    const isAdjusted=recap&&s===2&&i===2, v=isAdjusted?adjustedR:m.r, hidden=recap&&i>s, muted=!recap&&s===2&&i>0;
-    return <div className={'rank-row '+(hidden?'hidden-row':'')+(muted?' faded':'')} key={m.key}><div className="rank-name">{m.label}{isAdjusted&&<span>After GDP adjustment</span>}</div><div className="ruler"><i style={{width:100*(percent?v*v:v)+'%'}}/></div><div className="rank-value">{isAdjusted&&<del>0.508</del>}{percent?(v*v*100).toFixed(1)+'%':v.toFixed(3)}</div></div>
+function Ranking({s}) {
+  const percent=s===1;
+  return <div className="page ranks"><div className="rank-heading" key={s}><Ear>Three single-predictor models</Ear><h2>{percent?'Explained variation':s===2?'A narrow lead':'The correlations'}</h2></div><div className="rank-rows">{measures.map((m,i)=>{
+    const v=m.r, muted=s===2&&i>0;
+    return <div className={'rank-row'+(muted?' faded':'')} key={m.key}><div className="rank-name">{m.label}</div><div className="ruler"><i style={{width:100*(percent?v*v:v)+'%'}}/></div><div className="rank-value">{percent?(v*v*100).toFixed(1)+'%':v.toFixed(3)}</div></div>
   })}</div><p className="rank-unit">{percent?'Share of variation in math scores (R²)':'Pearson correlation with math score (r)'}</p></div>;
 }
 const gdpR=measures[0].r;
@@ -96,8 +96,7 @@ function ChiSquare({s}) {
     <table className="matrix"><caption>Math score</caption><thead><tr><th>GDP per capita</th><th>Above mean</th><th>At or below</th></tr></thead><tbody>{observed.map((row,i)=><tr key={i}><th>{i===0?'Higher':'Lower¹'}</th>{row.map((v,j)=><td key={j} className={s>=2&&i===j?'diag':''}><span key={s===0?'blank':s===1?'exp':'obs'}>{s===0?'—':s===1?expected[i][j].toFixed(2):v}</span>{s>=2&&<small>expected {expected[i][j].toFixed(2)}</small>}</td>)}</tr>)}</tbody></table></div>
     <p className="matrix-foot">¹ Includes GDP per capita equal to the median.</p></div>;
 }
-function Causation({s}) {
-  if(s)return <div className="page study individual"><Photo name="student" alt="A student working through math problems in a notebook" position="57% 50%"/><div className="study-copy"><Ear>Unit of analysis</Ear><h2>One system.<br/><em>One student?</em></h2><p className="detail">The data describe system averages.</p></div></div>;
+function Causation() {
   return <div className="page confound"><Ear>Interpreting the association</Ear><h2>A common <em>factor</em></h2><div className="fork"><div className="fork-top">National wealth</div><svg aria-hidden="true" viewBox="0 0 800 100"><path d="M400 0 V36 Q400 48 388 48 H162 Q150 48 150 60 V98 M400 30 V36 Q400 48 412 48 H638 Q650 48 650 60 V98" fill="none" stroke="currentColor" strokeWidth="2"/></svg><div className="fork-bottom"><span>Leisure screen time</span><span>Math score</span></div></div></div>;
 }
 function Close({s}) {
@@ -114,5 +113,5 @@ export const sections = [
   ['The scrolling advantage?',3,Hook],['The study',2,Study],['The dataset',3,DataSources],['Methods',2,Methods],
   ['Descriptive statistics',3,Descriptives],['Distribution',2,Shape],['Three predictors',3,Ranking],['GDP and math',5,GDP],
   ['The GDP outliers',3,Outliers],['Testing their influence',3,Sensitivity],['Testing independence',6,ChiSquare],['Back to screen time',4,ScreenReturn],
-  ['Correlation and causation',2,Causation],['The findings',3,props=><Ranking {...props} recap/>],['The headline',5,Close],['Sources',1,Sources]
+  ['Correlation and causation',1,Causation],['The headline',5,Close],['Sources',1,Sources]
 ];
